@@ -7,9 +7,13 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "focus_follows_mouse": {
+    "enabled": true
+  },
   "agent_servers": {
     "goose": {
       "default_config_options": {
+        "mode": "smart_approve",
         "thinking_effort": "off"
       },
       "type": "custom",
@@ -26,7 +30,7 @@
     "sandbox_permissions": {
       "allow_fs_write_all": false
     },
-    "dock": "left",
+    "dock": "right",
     "default_model": {
       "provider": "ollama",
       "model": "qwen2.5-coder:7b",
