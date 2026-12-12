@@ -74,7 +74,8 @@
     "interval": 3,
     "return-type": "json",
     "format": "{}",
-    "on-click": "kitty nmtui"
+    "on-click": "kitty nmtui",
+    "on-click-right": "~/.config/waybar/scripts/wifi-switch.sh",
   },
   "custom/power": {
     "exec": "~/.config/waybar/scripts/power.sh",

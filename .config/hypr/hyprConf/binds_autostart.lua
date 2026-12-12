@@ -110,6 +110,46 @@ hl.bind(mainMod .. " + SHIFT + F", function()
     action = "set",
   }))
 end)
+-- Floating fullscreen
+hl.bind(mainMod .. " + ALT + F", function()
+  local win = hl.get_active_window()
+  if not win then return end
+
+  local clientFullscreen =
+    win.fullscreen_client == true or win.fullscreen_client == 2
+  local fakeFloating = win.floating and clientFullscreen
+
+  if fakeFloating then
+    hl.dispatch(hl.dsp.window.fullscreen_state({
+      internal = 0,
+      client = 0,
+      action = "set",
+    }))
+    hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+  else
+    hl.dispatch(hl.dsp.window.fullscreen({ action = "set" }))
+    hl.dispatch(hl.dsp.window.fullscreen_state({
+      internal = 0,
+      client = 2,
+      action = "set",
+    }))
+
+        if not win.floating then
+            hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+        end
+
+    local monitor = hl.get_active_monitor()
+    if not monitor then return end
+
+    hl.dispatch(hl.dsp.window.resize({
+      x = math.floor(monitor.width * 0.3),
+      y = math.floor(monitor.height * 0.3),
+      relative = false,
+    }))
+
+  end
+end)
+
 --hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + CTRL + SHIFT + M", hl.dsp.exit())
