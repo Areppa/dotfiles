@@ -23,6 +23,7 @@ text/vcard=dev.zed.Zed.desktop
 application/pdf=jopdf.desktop
 video/matroska=org.gnome.Totem.desktop
 inode/directory=io.github.lgse.Strata.desktop
+x-scheme-handler/discord=vesktop.desktop
 
 [Added Associations]
 image/jpeg=org.gnome.Loupe.desktop;
