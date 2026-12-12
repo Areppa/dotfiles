@@ -26,11 +26,11 @@
     "sandbox_permissions": {
       "allow_fs_write_all": false
     },
-    "dock": "left",
+    "dock": "right",
     "default_model": {
       "provider": "ollama",
-      "model": "qwen2.5-coder:7b",
-      "enable_thinking": false
+      "model": "eriktonon/qwen3.6-moe-uncensored:latest",
+      "enable_thinking": true
     },
     "favorite_models": [
       {
