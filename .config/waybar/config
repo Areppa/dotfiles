@@ -12,6 +12,7 @@
   ],
   "modules-right": [
     "tray",
+    "custom/docker",
     "custom/audio",
     "custom/bluetooth",
     "custom/power",
@@ -76,6 +77,12 @@
     "format": "{}",
     "on-click": "kitty nmtui",
     "on-click-right": "~/.config/waybar/scripts/wifi-switch.sh",
+  },
+  "custom/docker": {
+    "exec": "~/.config/waybar/scripts/docker.sh",
+    "interval": 15,
+    "return-type": "json",
+    "format": "{}"
   },
   "custom/power": {
     "exec": "~/.config/waybar/scripts/power.sh",
