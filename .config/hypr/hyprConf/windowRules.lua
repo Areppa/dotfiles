@@ -80,7 +80,7 @@ hl.window_rule({
 hl.window_rule({
     name = "Spotify",
     match = {
-        class = "spotify",
+        class = "^(Spotify|spotify)$",
     },
     workspace = "2",
     float = false,
