@@ -12,6 +12,6 @@ count=${#containers[@]}
 tooltip=$(printf '%s\n' "${containers[@]}")
 
 jq -cn \
-    --arg text "$count 🐳" \
+    --arg text "🐳 $count" \
     --arg tooltip "$tooltip" \
     '{text: $text, tooltip: $tooltip}'
