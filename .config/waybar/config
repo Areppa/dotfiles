@@ -3,6 +3,7 @@
   "height": 44,
   "modules-left": [
     "clock",
+    "custom/media",
     "custom/memory",
     "custom/cpu",
     "custom/cpu-temp"
@@ -83,6 +84,14 @@
     "interval": 15,
     "return-type": "json",
     "format": "{}"
+  },
+  "custom/media": {
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "interval": 1,
+    "return-type": "json",
+    "format": "{}",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctld shift"
   },
   "custom/power": {
     "exec": "~/.config/waybar/scripts/power.sh",
