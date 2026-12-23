@@ -46,7 +46,7 @@ fi
 if [[ -n "$status" ]]; then
     text="$icon  $track"
 else
-    text="No media"
+    text=""
 fi
 
 active_players=()
