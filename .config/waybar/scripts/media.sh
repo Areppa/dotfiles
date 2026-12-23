@@ -33,21 +33,20 @@ esac
 artist=$(playerctl metadata artist 2>/dev/null || true)
 title=$(playerctl metadata title 2>/dev/null || true)
 
+# Print nothing if there is no media status or track metadata.
+if [[ -z "$status" || ( -z "$artist" && -z "$title" ) ]]; then
+    exit 0
+fi
+
 if [[ -n "$artist" && -n "$title" ]]; then
     track="$artist — $title"
 elif [[ -n "$title" ]]; then
     track="$title"
-elif [[ -n "$artist" ]]; then
-    track="$artist"
 else
-    track="Unknown track"
+    track="$artist"
 fi
 
-if [[ -n "$status" ]]; then
-    text="$icon  $track"
-else
-    text=""
-fi
+text="$icon  $track"
 
 active_players=()
 active_count=0
@@ -69,8 +68,6 @@ while IFS= read -r player; do
             ;;
     esac
 
-    ((active_count += 1))
-
     # Replace instance IDs with readable names.
     case "${player,,}" in
         brave*)         player_name="Brave" ;;
@@ -87,14 +84,19 @@ while IFS= read -r player; do
     player_artist=$(playerctl -p "$player" metadata artist 2>/dev/null || true)
     player_title=$(playerctl -p "$player" metadata title 2>/dev/null || true)
 
+    # Don't include players with no track metadata.
+    if [[ -z "$player_artist" && -z "$player_title" ]]; then
+        continue
+    fi
+
+    ((active_count += 1))
+
     if [[ -n "$player_artist" && -n "$player_title" ]]; then
         player_track="$player_artist — $player_title"
     elif [[ -n "$player_title" ]]; then
         player_track="$player_title"
-    elif [[ -n "$player_artist" ]]; then
-        player_track="$player_artist"
     else
-        player_track="Unknown track"
+        player_track="$player_artist"
     fi
 
     player_name=$(truncate_text "$player_name" 16)
