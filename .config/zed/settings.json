@@ -13,6 +13,7 @@
   "agent_servers": {
     "goose": {
       "default_config_options": {
+        "model": "qwen3.5:4b",
         "mode": "smart_approve",
         "thinking_effort": "off"
       },
