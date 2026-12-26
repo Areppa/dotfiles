@@ -28,6 +28,28 @@
     }
   },
   "agent": {
+    "tool_permissions": {
+      "tools": {
+        "terminal": {
+          "always_confirm": [
+            {
+              "pattern": "rm"
+            }
+          ],
+          "always_allow": [
+            {
+              "pattern": "ls"
+            }
+          ]
+        },
+        "create_directory": {
+          "default": "allow"
+        },
+        "edit_file": {
+          "default": "allow"
+        }
+      }
+    },
     "commit_message_model": {
       "provider": "ollama",
       "model": "qwen3.5:4b",
