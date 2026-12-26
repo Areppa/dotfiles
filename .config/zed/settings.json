@@ -39,7 +39,7 @@
     "dock": "right",
     "default_model": {
       "provider": "ollama",
-      "model": "eriktonon/qwen3.6-moe-uncensored:latest",
+      "model": "qwen3.5:4b",
       "enable_thinking": true
     },
     "favorite_models": [
